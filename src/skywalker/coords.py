@@ -19,6 +19,8 @@ import astropy.units as u
 import numpy as np
 
 _LEADING_NUMBER = re.compile(r'\s*([+-]?\d+(?:\.\d+)?)')
+# Two numeric fields separated by ':' and/or whitespace: sexagesimal.
+_SEXAGESIMAL = re.compile(r'\d[\s:]+\d')
 
 
 def _leading_number(value):
@@ -55,9 +57,10 @@ def _parse_ra_verdict(value, raunit='auto', context=''):
         return Angle(_value, unit=u.deg).to(u.deg).value, 'deg'
     if raunit == 'hour':
         return Angle(_value, unit=u.hourangle).to(u.deg).value, 'hour'
-    if raunit != 'auto':
+    if raunit not in ('auto', 'sexhour'):
         raise ValueError(
-            f"Invalid raunit {raunit!r}: must be 'auto', 'deg' or 'hour'.")
+            f"Invalid raunit {raunit!r}: must be 'auto', 'sexhour', 'deg' "
+            "or 'hour'.")
 
     try:
         _angle = Angle(_value)               # succeeds only with explicit units
@@ -65,6 +68,16 @@ def _parse_ra_verdict(value, raunit='auto', context=''):
             'hour' if _angle.unit == u.hourangle else 'deg')
     except u.UnitsError:
         pass                                  # no unit markers; disambiguate below
+
+    if raunit == 'sexhour':
+        if _SEXAGESIMAL.search(_value):
+            if not 0. <= _leading_number(_value) < 24.:
+                raise ValueError(
+                    f"RA {_value!r}{context}: sexagesimal RA is read as "
+                    "hours and must be below 24. Write degrees as a decimal "
+                    "(e.g. 245.89) or with a d suffix (e.g. 245d53m24s).")
+            return Angle(_value, unit=u.hourangle).to(u.deg).value, 'hour'
+        return Angle(_value, unit=u.deg).to(u.deg).value, 'deg'
 
     if _leading_number(_value) > 24.:
         return Angle(_value, unit=u.deg).to(u.deg).value, 'deg'
@@ -91,9 +104,11 @@ def parse_ra(value, raunit='auto', context=''):
         The RA as given by the user: sexagesimal ("16:23:33.78"), explicit
         ("16h23m33.78s" or "245.89d"), or a bare decimal number.
     raunit : str, optional
-        'auto' (default) detects the unit per value; 'hour' or 'deg' force
-        every value to that unit, reproducing skywalker's pre-fix behaviour
-        for 'deg'.
+        'auto' (default) detects the unit per value; 'sexhour' reads
+        sexagesimal (':' or space separated) as hours and a bare decimal as
+        degrees, as the web form does; 'hour' or 'deg' force every value to
+        that unit, reproducing skywalker's pre-fix behaviour for 'deg'.
+        Explicit unit markers (h/d/m/s) win in 'auto' and 'sexhour'.
     context : str, optional
         Appended to the error message, e.g. " for target EG274", to name
         which value was ambiguous.
@@ -149,3 +164,15 @@ def parse_ra_column(values, raunit='auto', names=None):
 def parse_dec(value):
     """Interpret a Dec value in degrees. Always degrees, so no unit choice."""
     return Angle(str(value).strip(), unit=u.deg).to(u.deg).value
+
+
+def table_raunit(raunit):
+    """RA unit mode for target tables: CSV files and the web page.
+
+    Under the default --raunit auto, a target table follows the common
+    catalogue convention: sexagesimal (':' or space separated) RA is hours
+    and a bare decimal is degrees, so no h/d suffix is needed. An explicit
+    --raunit hour/deg still forces every value. A lone --ra on the command
+    line keeps the stricter 'auto' and rejects an ambiguous value.
+    """
+    return 'sexhour' if raunit == 'auto' else raunit

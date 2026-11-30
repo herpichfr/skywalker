@@ -219,8 +219,8 @@ def format_selection_csv(tracks):
     """Format tracks as a skywalker NAME,RA,DEC,BLINIT,BLOCKTIME CSV.
 
     RA/Dec are written as decimal degrees so the file round-trips under
-    skywalker's default --raunit=auto: a bare decimal above 24 is always
-    read as degrees (see coords.parse_ra()). The Moon and any track without
+    skywalker's default --raunit=auto: a bare decimal RA in a CSV is read
+    as degrees (see coords.table_raunit()). The Moon and any track without
     resolved coordinates are silently skipped.
     """
     _lines = ['NAME,RA,DEC,BLINIT,BLOCKTIME']

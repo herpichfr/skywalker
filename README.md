@@ -97,9 +97,14 @@ Right Ascension format
 RA can be given as a decimal degree, sexagesimal degrees, or hourangle (the near-universal
 convention for RA). skywalker auto-detects which one you mean from explicit unit markers
 (e.g. ``16h23m33.78s`` or ``245.89d``) or, for a bare number, from its range (anything above
-24 can only be degrees). A value that could be read either way (e.g. ``16:23:33.78`` or
+24 can only be degrees). A ``--ra`` value that could be read either way (e.g. ``16:23:33.78`` or
 ``16.39``) is rejected with an error naming both readings; pass ``--raunit hour`` or
 ``--raunit deg`` to force one, or write the value with explicit units.
+
+In a CSV file (``-f`` or the web page's Load CSV) and in the ``--web`` page (the Add-target
+form and the RA cell) no suffix is needed: RA written with ``:`` or space separators is read
+as hours (``00:42:44``) and a bare number as degrees (``10.68``). Explicit units still work
+there, and ``--raunit hour|deg`` still forces a reading.
 
 Note for anyone with plots made before this fix: sexagesimal RA used to be read as degrees
 regardless of format, which silently mis-plotted hourangle values (e.g. ``16:23:33.78``,

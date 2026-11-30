@@ -730,7 +730,7 @@ def _resolve_target(registry, name, ra_text, dec_text, raunit):
 
     if _ra_text and _dec_text:
         try:
-            _ra = coords.parse_ra(_ra_text, raunit=raunit)
+            _ra = coords.parse_ra(_ra_text, raunit=coords.table_raunit(raunit))
             _dec = coords.parse_dec(_dec_text)
         except ValueError as exc:
             return None, None, None, str(exc)
@@ -1142,7 +1142,7 @@ def build_app(walker):
                 try:
                     if field == 'ra':
                         _ra_deg = coords.parse_ra(
-                            new_value, raunit=walker.raunit,
+                            new_value, raunit=coords.table_raunit(walker.raunit),
                             context=f" for {_name}")
                         _dec_deg = _old_track['coords'].dec.deg
                     else:

@@ -20,7 +20,7 @@ from timezonefinder import TimezoneFinder
 import pytz
 
 from .hover import TimeCursor, hover_is_possible
-from .coords import parse_ra, parse_dec, parse_ra_column
+from .coords import parse_ra, parse_dec, parse_ra_column, table_raunit
 from .plotdata import astro_night_mask
 
 
@@ -69,7 +69,9 @@ def parse_args(argv=None):
                         help="Units of the RA parameter. Options: \
                         [auto, hour, deg]. 'auto' detects hourangle vs \
                         degrees per value and errors on a genuinely \
-                        ambiguous one. Default is auto.")
+                        ambiguous --ra; in a CSV file or the web page it \
+                        reads sexagesimal RA as hours and a bare decimal \
+                        as degrees. Default is auto.")
     parser.add_argument("--obj_nme", type=str, required=False, default="Obj",
                         help="Name of the object to plot. \
                         Default is Obj.")
@@ -581,7 +583,8 @@ class Skywalker:
         normalised to 'HH:MM:SS' via check_blockinit_format() and
         anchored to self.nightstarts, exactly as an explicit BLINIT
         column always was; BLOCKTIME defaults to 0. RA is parsed with
-        coords.parse_ra_column() (self.raunit) and DEC with
+        coords.parse_ra_column() (coords.table_raunit(self.raunit):
+        sexagesimal is hours, a bare decimal degrees) and DEC with
         coords.parse_dec() -- the same two calls set_target_list()
         always made.
 
@@ -637,7 +640,7 @@ class Skywalker:
             df.loc[_blank_name, 'NAME'] = [
                 "Obj" + str(i + 1) for i in np.flatnonzero(_blank_name)]
         _ra_deg, _ra_warning = parse_ra_column(
-            df['RA'], raunit=self.raunit, names=df['NAME'])
+            df['RA'], raunit=table_raunit(self.raunit), names=df['NAME'])
         if _ra_warning is not None:
             self.logger.warning(_ra_warning)
         df['RA'] = _ra_deg
