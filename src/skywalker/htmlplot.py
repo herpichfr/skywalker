@@ -336,7 +336,7 @@ def build_figure(tracks, local_times, delta_hours, sun_alt, moon_alt,
 
 
 def build_year_figure(curves, dates, minalt, sitename, marked_date,
-                      metric='alt', dark=False):
+                      metric='alt', dark=False, closures=None):
     """Build the year-view plotly figure: one line per target, per month.
 
     Pure reshaper, like build_figure(): it does no astronomy, only lays out
@@ -384,6 +384,11 @@ def build_year_figure(curves, dates, minalt, sitename, marked_date,
         lighter '#bbb' marked-date line (the light-mode '#888' reads as
         near-invisible against a dark paper). Default is False, which
         reproduces today's figure exactly.
+    closures : list of (datetime, datetime, str), optional
+        Periods the site is closed, as sites.closure_periods() returns
+        them: start, exclusive end, label. Each is drawn as a grey band
+        under the traces with its label written vertically inside it.
+        None or empty (the default) draws nothing.
 
     The y value in 'alt' mode is the peak altitude reached during
     astronomical night (Sun below -18 deg, see plotdata.astro_night_mask()),
@@ -437,6 +442,21 @@ def build_year_figure(curves, dates, minalt, sitename, marked_date,
             legendgroup=_name, connectgaps=False, visible=_visible,
             line=dict(color=_color), marker=dict(color=_color),
             customdata=_customdata, hovertemplate=_hover))
+
+    # Closed periods of the site: a grey band below the traces, labelled
+    # vertically with the reason. The band is not theme-dependent, like
+    # the night bands; only the label ink follows the theme, as the
+    # marked-date line does. name='sw-fixed' keeps webapp._apply_focus()
+    # from dimming the label when a target is highlighted.
+    _closure_ink = '#bbb' if dark else '#555'
+    for _start, _end, _label in closures or ():
+        fig.add_shape(type='rect', xref='x', yref='y domain',
+                     x0=_start, x1=_end, y0=0, y1=1, layer='below',
+                     fillcolor='gray', opacity=0.25, line=dict(width=0))
+        fig.add_annotation(x=_start + (_end - _start) / 2, y=0.5,
+                          xref='x', yref='y domain', text=_label,
+                          textangle=-90, showarrow=False, name='sw-fixed',
+                          font=dict(size=10, color=_closure_ink))
 
     if metric != 'hours' and minalt > 1:
         fig.add_hline(y=minalt, line=dict(color='red', dash='dash'))

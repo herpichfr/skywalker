@@ -215,6 +215,12 @@ NGC104 sits at 40.6 deg for five months running while its usable hours fall from
 3.0. Whichever axis you pick, hovering a point shows both numbers. Switching between them
 is instant -- both come from the same cached computation.
 
+Periods when the observatory is closed are shaded grey in both views, labelled with the
+reason. For now only OPD is listed (closed 20 Dec - 31 Jan for the rainy season); it is
+recognised by site name or by coordinates within 5 km, so a ``--sitefile``, a named site in
+the web UI or bare lat/lon all pick it up. To add a site or a closure, edit ``OBSERVATORIES``
+in ``src/skywalker/sites.py``.
+
 The panel is computed on demand: nothing is calculated until you press the button, so it
 costs nothing if you only ever care about tonight. One thing to know when reading the
 altitude axis: its -18 deg cut is tighter than the Sun-below-the-horizon cut behind the

@@ -38,6 +38,7 @@ from astropy.coordinates.name_resolve import NameResolveError
 
 from . import coords
 from . import plotdata
+from . import sites
 
 _COLUMNS = [
     {'name': '', 'id': 'swatch'},
@@ -790,6 +791,8 @@ def _apply_focus(fig, focus):
         if getattr(_trace, 'mode', None) == 'lines':
             _trace.line.width = 3 if _mine else 1
     for _ann in fig.layout.annotations or ():
+        if _ann.name == 'sw-fixed':           # chart furniture, as above
+            continue
         _ann.opacity = 1.0 if _ann.name == focus else 0.15
     return fig
 
@@ -1494,9 +1497,13 @@ def build_app(walker):
         _curves, _dates = registry.year_series(_names, year=_marked.year)
         if not _curves:
             return {}
+        _closures = sites.closure_periods(
+            walker.sitename, walker.location.lat.deg,
+            walker.location.lon.deg, years={_d.year for _d in _dates})
         _fig = htmlplot.build_year_figure(
             _curves, _dates, walker.minalt, walker.sitename,
-            _marked, metric=metric, dark=(theme == 'dark'))
+            _marked, metric=metric, dark=(theme == 'dark'),
+            closures=_closures)
         _fig.update_layout(width=None, autosize=True)
         return _apply_focus(_fig, _focus)
 
