@@ -1,3 +1,28 @@
+# SkyWalker 2.0.0 beta 2
+
+> **Disclaimer:** this package was built relying heavily on AI-assisted coding tools. Use it at your own discretion, and check its results before relying on them for observation planning. It is provided without warranty; see LICENSE.
+
+## Changed since beta 1
+
+- **Python 3.12 or newer is required.** Beta 1 said 3.9, but the `astroplan` fork it needs does
+  not install on anything older than 3.12.
+- **RA in target tables needs no unit suffix.** In CSV files (`-f` and the web page's Load
+  CSV) and in the web page's form and table, RA written with `:` or spaces is read as hours
+  and a bare number as degrees. Beta 1 rejected the ambiguous ones. Units written in the value
+  and `--raunit hour|deg` still win, and `--ra` on the command line is still strict.
+- **`--savehtml` follows `--figname`**: `--figname test04` writes `test04.html` next to
+  `test04.png`. `--htmlname` still wins.
+- **The year view shades the periods when an observatory is closed.** Only OPD is listed for
+  now (20 Dec - 31 Jan, rainy season).
+- **The `astroplan` fork is pinned** to one commit, so that this version installs the same
+  code later.
+- Citation data: `CITATION.cff` and `.zenodo.json`.
+
+Installation is as for beta 1, below. Tested with fresh installs on Python 3.12 and 3.13
+(Linux), with matplotlib 3.11, pandas 3.1, astropy 8.0, plotly 7.3 and dash 4.5.
+
+---
+
 # SkyWalker 2.0.0 beta 1
 
 First release since v1.4.5, and the first as an installable package. It is a beta: the web UI

@@ -6,7 +6,7 @@ SkyWalker - Python observation planner tool
 [![Version](https://img.shields.io/github/v/release/herpichfr/skywalker)](https://img.shields.io/github/v/release/herpichfr/skywalker)
 ![GitHub issues](https://img.shields.io/github/issues/herpichfr/skywalker)
 [![License](https://img.shields.io/badge/license-GNUv3.0-green)](LICENSE)
-[![Python 3](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python 3](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
 ![GitHub](https://img.shields.io/github/stars/herpichfr/skywalker?style=social)
 
 By Herpich F. R.  
@@ -25,7 +25,7 @@ Usage
 Requisites
 ----------
 
-``python >= 3.9``
+``python >= 3.12``
 
 ``git`` (``pip`` fetches the required ``astroplan`` fork from GitHub)
 
@@ -51,7 +51,7 @@ This code uses a modified version of the Astroplan code (https://astroplan.readt
 Installation
 ------------
 
-The package was only tested on Python 3.9 and above on Linux systems. There is no plans to make it work on Windows or MacOS.
+The package was only tested on Python 3.12 and above on Linux systems. There is no plans to make it work on Windows or MacOS.
 
 Clone the repository:
 
@@ -77,7 +77,7 @@ To use the interactive web UI (``--web``, see below), install the ``web`` extra 
 
 Alternatively, the ``install.sh`` helper script can create a virtual environment and install the package into it for you, including the ``web`` extra.
 
-To check for basic system requirements (Python 3.9+, venv, git), run:
+To check for basic system requirements (Python 3.12+, venv, git), run:
 
 ``bash install.sh --check``
 
@@ -228,6 +228,12 @@ table's ``Peak alt`` column, so the first point of a curve can legitimately read
 lower than that column does for the same night. On the hours axis a month where the target
 is never usable is a real zero; on the altitude axis a month where it never clears the
 horizon during astronomical night is a gap in the line instead.
+
+## Citation
+
+If you use SkyWalker in your research, please cite it: [CITATION.cff](CITATION.cff) has the
+data, and GitHub's "Cite this repository" button gives them ready to paste. Please also cite
+astroplan ([Morris et al. 2018](https://doi.org/10.3847/1538-3881/aaa47e)).
 
 ## License
 

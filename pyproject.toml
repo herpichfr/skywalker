@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skywalker-astro"
-version = "2.0.0b1"
+version = "2.0.0b2"
 description = "Plan and visualize altitude/azimuth tracks of astronomical objects for observers at any observatory on Earth."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -16,7 +16,7 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Topic :: Scientific/Engineering :: Astronomy",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
     "astropy",
     "matplotlib",
@@ -25,7 +25,7 @@ dependencies = [
     "pytz",
     "numpy",
     "pyqt5",
-    "astroplan @ git+https://github.com/herpichfr/astroplan.git@master",
+    "astroplan @ git+https://github.com/herpichfr/astroplan.git@fec8b228a7aabef850709c666eac90578551e9c1",
 ]
 
 [project.optional-dependencies]

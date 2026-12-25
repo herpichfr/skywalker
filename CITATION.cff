@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use SkyWalker, please cite it with these data, and cite astroplan too."
+type: software
+title: "SkyWalker: a Python observation planner"
+abstract: >-
+  Plan and visualize altitude/azimuth tracks of astronomical objects for
+  observers at any observatory on Earth, from the command line or in an
+  interactive web page.
+authors:
+  - family-names: Herpich
+    given-names: "Fábio R."
+    affiliation: "Laboratório Nacional de Astrofísica"
+    orcid: "https://orcid.org/0000-0001-7907-7884"
+version: 2.0.0b2
+date-released: "2026-12-25"
+license: GPL-3.0-only
+repository-code: "https://github.com/herpichfr/skywalker"
+keywords:
+  - astronomy
+  - observation planning
+  - airmass
+  - visibility
+  - Python
+references:
+  - type: article
+    title: "astroplan: An Open Source Observation Planning Package in Python"
+    authors:
+      - family-names: Morris
+        given-names: "Brett M."
+      - name: "et al."
+    journal: "The Astronomical Journal"
+    year: 2018
+    doi: 10.3847/1538-3881/aaa47e

@@ -1,0 +1,33 @@
+{
+  "title": "SkyWalker: a Python observation planner",
+  "upload_type": "software",
+  "description": "<p>SkyWalker plans and visualizes the altitude and azimuth tracks of astronomical objects for observers at any observatory on Earth. From target names, coordinates or a CSV list it draws the night's altitude plot and a sky chart, with twilights, the Moon's distance and illumination, airmass and observing blocks. An optional web page adds an interactive target table and a year view of each target's observing season.</p><p>This is a beta version. It was built relying heavily on AI-assisted coding tools: check its results before relying on them for observation planning. It is provided without warranty. It uses a modified version of astroplan (Morris et al. 2018), which should be cited too.</p>",
+  "creators": [
+    {
+      "name": "Herpich, Fábio R.",
+      "affiliation": "Laboratório Nacional de Astrofísica",
+      "orcid": "0000-0001-7907-7884"
+    }
+  ],
+  "access_right": "open",
+  "license": "GPL-3.0-only",
+  "language": "eng",
+  "keywords": ["astronomy", "observation planning", "airmass", "visibility", "Python"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/herpichfr/skywalker",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/herpichfr/astroplan",
+      "relation": "requires",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.3847/1538-3881/aaa47e",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

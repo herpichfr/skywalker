@@ -34,8 +34,8 @@ function check_basic_requirements() {
     if ! command -v python3 >/dev/null 2>&1; then
         echo "Python3 is not installed. Please install it with sudo $PACKAGE_MANAGER install python3 python3-venv"
         exit 1
-    elif ! python3 -c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1; then
-        echo "Python $(python3 -c 'import platform; print(platform.python_version())') is too old; skywalker needs Python 3.9 or newer."
+    elif ! python3 -c "import sys; sys.exit(sys.version_info < (3, 12))" >/dev/null 2>&1; then
+        echo "Python $(python3 -c 'import platform; print(platform.python_version())') is too old; skywalker needs Python 3.12 or newer."
         exit 1
     else
         # No system pip3 is needed: the venv created below brings its own
