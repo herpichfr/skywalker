@@ -231,6 +231,9 @@ horizon during astronomical night is a gap in the line instead.
 
 ## Citation
 
+SkyWalker is archived on Zenodo: [10.5281/zenodo.25719153](https://doi.org/10.5281/zenodo.25719153)
+always leads to the latest version, and each version has its own DOI there.
+
 If you use SkyWalker in your research, please cite it: [CITATION.cff](CITATION.cff) has the
 data, and GitHub's "Cite this repository" button gives them ready to paste. Please also cite
 astroplan ([Morris et al. 2018](https://doi.org/10.3847/1538-3881/aaa47e)).

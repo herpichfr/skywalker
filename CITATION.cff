@@ -11,6 +11,7 @@ authors:
     given-names: "Fábio R."
     affiliation: "Laboratório Nacional de Astrofísica"
     orcid: "https://orcid.org/0000-0001-7907-7884"
+doi: 10.5281/zenodo.25719154
 version: 2.0.0b2
 date-released: "2026-12-28"
 license: GPL-3.0-only
