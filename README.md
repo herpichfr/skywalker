@@ -4,6 +4,7 @@ SkyWalker - Python observation planner tool
 > **Disclaimer:** this package was built relying heavily on AI-assisted coding tools. The code has been reviewed and tested, but not exhaustively. Use it at your own discretion, and check its results before relying on them for observation planning. It is provided without warranty; see [LICENSE](LICENSE).
 
 [![Version](https://img.shields.io/github/v/release/herpichfr/skywalker)](https://img.shields.io/github/v/release/herpichfr/skywalker)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25719153.svg)](https://doi.org/10.5281/zenodo.25719153)
 ![GitHub issues](https://img.shields.io/github/issues/herpichfr/skywalker)
 [![License](https://img.shields.io/badge/license-GNUv3.0-green)](LICENSE)
 [![Python 3](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
